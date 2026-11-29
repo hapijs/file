@@ -57,4 +57,11 @@ describe('uniqueFilename()', () => {
         expect(result).to.contain(`test${Path.sep}`);
         expect(result).to.contain('.mp3');
     });
+
+    for (const extension of ['./../../ESCAPE', '.x/../../ESCAPE', '/../../ESCAPE', '../../../ESCAPE', '.x\\..\\..\\ESCAPE']) {
+        it(`rejects extension ${JSON.stringify(extension)} containing a path separator`, () => {
+
+            expect(() => File.uniqueFilename('./test', extension)).to.throw('Invalid extension');
+        });
+    }
 });
